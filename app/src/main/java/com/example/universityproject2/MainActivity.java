@@ -1,9 +1,11 @@
 package com.example.universityproject2;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import android.util.Log;
 import android.view.View;
+import android.widget.EditText;
 import android.widget.Toast;
 import android.widget.Button;
 
@@ -30,8 +32,8 @@ public class MainActivity extends AppCompatActivity {
         Button go_next_button = findViewById(R.id.go_next_button);
         go_next_button.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onClick(View v) {
-                Toast.makeText(getApplicationContext(), "Button pressed!", Toast.LENGTH_SHORT).show();
+            public void onClick(View view) {
+                onClickNextButton(view);
             }
         });
     }
@@ -67,6 +69,22 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void onClickNextButton(View view) {
+        EditText nameInput = findViewById(R.id.nameInput);
+        EditText groupInput = findViewById(R.id.groupInput);
+        EditText ageInput = findViewById(R.id.ageInput);
+        EditText markOnExamInput = findViewById(R.id.markOnExamInput);
 
+        String name = nameInput.getText().toString();
+        String group = groupInput.getText().toString();
+        int age = Integer.parseInt(ageInput.getText().toString());
+        int markOnExam = Integer.parseInt(markOnExamInput.getText().toString());
+
+        Intent intent = new Intent(this, InfoPage.class);
+        intent.putExtra("name", name);
+        intent.putExtra("group", group);
+        intent.putExtra("age", age);
+        intent.putExtra("markOnExam", markOnExam);
+
+        startActivity(intent);
     }
 }
